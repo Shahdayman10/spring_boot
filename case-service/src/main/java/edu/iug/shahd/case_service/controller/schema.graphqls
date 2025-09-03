@@ -1,0 +1,36 @@
+type Query {
+    getCaseById(caseId: String!): Case
+    getAllCases: [Case]
+    getCasesByUserId(userId: String!): [Case]
+    getCasesByStatus(status: String!): [Case]
+}
+
+type Mutation {
+    createCase(input: CaseInput!): Case
+    updateCase(caseId: String!, input: CaseUpdateInput!): Case
+    deleteCase(caseId: String!): Boolean
+}
+
+type Case {
+    id: ID
+    caseId: String!
+    userId: String!
+    title: String!
+    description: String
+    status: String!
+    createdAt: String
+    updatedAt: String
+}
+
+input CaseInput {
+    userId: String!
+    title: String!
+    description: String
+    status: String
+}
+
+input CaseUpdateInput {
+    title: String
+    description: String
+    status: String
+}

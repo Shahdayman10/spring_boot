@@ -1,0 +1,72 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "edu.iug.shahd.caseproto";
+option java_outer_classname = "CaseProto";
+
+import "google/protobuf/timestamp.proto";
+
+service CaseService {
+  rpc CreateCase (CreateCaseRequest) returns (CaseReply);
+  rpc GetCase (GetCaseRequest) returns (CaseReply);
+  rpc GetAllCases (GetAllCasesRequest) returns (GetAllCasesReply);
+  rpc GetCasesByUser (GetCasesByUserRequest) returns (GetAllCasesReply);
+  rpc UpdateCase (UpdateCaseRequest) returns (CaseReply);
+  rpc DeleteCase (DeleteCaseRequest) returns (DeleteCaseReply);
+}
+
+message Case {
+  string case_id = 1;
+  string user_id = 2;
+  string title = 3;
+  string description = 4;
+  string status = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateCaseRequest {
+  string user_id = 1;
+  string title = 2;
+  string description = 3;
+  string status = 4;
+}
+
+message GetCaseRequest {
+  string case_id = 1;
+}
+
+message GetAllCasesRequest {
+  // Empty for now, could add pagination parameters later
+}
+
+message GetCasesByUserRequest {
+  string user_id = 1;
+}
+
+message UpdateCaseRequest {
+  string case_id = 1;
+  string title = 2;
+  string description = 3;
+  string status = 4;
+}
+
+message DeleteCaseRequest {
+  string case_id = 1;
+}
+
+message CaseReply {
+  bool success = 1;
+  string message = 2;
+  Case case = 3;
+}
+
+message GetAllCasesReply {
+  bool success = 1;
+  string message = 2;
+  repeated Case cases = 3;
+}
+
+message DeleteCaseReply {
+  bool success = 1;
+  string message = 2;
+}

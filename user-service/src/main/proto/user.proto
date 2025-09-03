@@ -1,0 +1,106 @@
+syntax = "proto3";
+option java_multiple_files = true;
+option java_package = "edu.iug.shahd.userproto";
+option java_outer_classname = "UserProto";
+
+import "google/protobuf/timestamp.proto";
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserReply);
+  rpc GetUser (GetUserRequest) returns (UserReply);
+  rpc GetUserByEmail (GetUserByEmailRequest) returns (UserReply);
+  rpc GetAllUsers (GetAllUsersRequest) returns (GetAllUsersReply);
+  rpc UpdateUser (UpdateUserRequest) returns (UserReply);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserReply);
+  rpc ValidateUser (ValidateUserRequest) returns (UserReply);
+  rpc ListUsers (ListUsersRequest) returns (ListUsersResponse);
+  rpc UserExists (UserExistsRequest) returns (UserExistsResponse);
+}
+
+message User {
+  string user_id = 1;
+  string email = 2;
+  string name = 3;
+  string phone = 4;
+  string status = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateUserRequest {
+  string email = 1;
+  string name = 2;
+  string phone = 3;
+  string status = 4;
+}
+
+message GetUserRequest {
+  string user_id = 1;
+}
+
+message GetAllUsersRequest {
+  // Empty for now, could add pagination parameters later
+}
+
+message UpdateUserRequest {
+  string user_id = 1;
+  string email = 2;
+  string name = 3;
+  string phone = 4;
+  string status = 5;
+}
+
+message DeleteUserRequest {
+  string user_id = 1;
+}
+
+message ValidateUserRequest {
+  string user_id = 1;
+}
+
+message UserReply {
+  bool success = 1;
+  string message = 2;
+  User user = 3;
+  bool found = 4;
+}
+
+message GetAllUsersReply {
+  bool success = 1;
+  string message = 2;
+  repeated User users = 3;
+}
+
+message DeleteUserReply {
+  bool success = 1;
+  string message = 2;
+}
+
+message GetUserByEmailRequest {
+  string email = 1;
+}
+
+message ListUsersRequest {
+  int32 page = 1;
+  int32 size = 2;
+}
+
+message ListUsersResponse {
+  repeated UserReply users = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+message UserExistsRequest {
+  string email = 1;
+}
+
+message UserExistsResponse {
+  bool exists = 1;
+}
+
+message DeleteUserResponse {
+  bool success = 1;
+  string message = 2;
+}
